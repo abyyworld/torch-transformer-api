@@ -52,8 +52,8 @@ For the full default training, run `python train.py` (40 epochs). It can take a 
 ## What is real and what isn't
 
 * The data is made up by the code. This shows the model code works. It is not a benchmark and the model does nothing useful outside this task.
-* Accuracy: no training results are saved in the repo. An earlier version of this page gave an expected accuracy that nothing here backs up. An unfinished check of the default settings stayed below it, while accuracy on the training data kept climbing. So the model mostly memorises.
-* Not re-tested: the full training run, the Docker image and the Windows steps.
+* Accuracy: about 66% on lists it has never seen, where guessing gets 50%. On the lists it trained on it reaches 98.6%, so it mostly memorises. That is one run with the default settings, stopped after 32 of 40 epochs ([log](docs/training-run.txt)). The best score on new lists was 71%, early on.
+* Not tested: training to the end, the Docker image and the Windows steps.
 
 More detail, including Docker, Windows and training options: [docs/details.md](docs/details.md).
 

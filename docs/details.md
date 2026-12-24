@@ -1,9 +1,9 @@
-> Note added 24 December 2026: the text below is the earlier README, kept as it was. Two lines in it did not hold up. The default model has 602,114 parameters, not about 0.9M. The 75-85% validation accuracy has no saved result behind it, and a run of the default settings stopped after 32 of 40 epochs stayed below that range.
+> Note added 24 December 2026: the text below is the earlier README, kept as it was apart from its dashes. Two lines in it did not hold up. The default model has 602,114 parameters, not about 0.9M. The 75-85% validation accuracy has no saved result behind it, and a run of the default settings stopped after 32 of 40 epochs stayed below that range.
 
 # torch-transformer-api
 
 A transformer encoder classifier written from scratch in PyTorch and served
-over FastAPI. No `nn.TransformerEncoder`, no HuggingFace — the attention,
+over FastAPI. No `nn.TransformerEncoder`, no HuggingFace: the attention,
 feed-forward and residual blocks are all here to be read.
 
 [![CI](https://github.com/abyyworld/torch-transformer-api/actions/workflows/ci.yml/badge.svg)](https://github.com/abyyworld/torch-transformer-api/actions/workflows/ci.yml)
@@ -32,7 +32,7 @@ python -m pip install -r requirements-dev.txt
 > install the [Visual C++ Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe)
 > and restart the shell. This is a PyTorch packaging issue, not a bug here.
 
-Or with Docker — the image trains during build, so it is self-contained:
+Or with Docker (the image trains during build, so it is self-contained):
 
 ```bash
 docker build -t torch-transformer-api .
@@ -69,18 +69,18 @@ loaded.
 
 ## Architecture
 
-A pre-norm encoder — `x + Attn(LN(x))`, then `x + FF(LN(x))` — which trains
+A pre-norm encoder, `x + Attn(LN(x))`, then `x + FF(LN(x))`, which trains
 more stably than post-norm at depth without a warmup schedule.
 
-- **Attention** — fused `F.scaled_dot_product_attention`, so Flash /
+- **Attention**: fused `F.scaled_dot_product_attention`, so Flash /
   memory-efficient kernels are used where the hardware allows.
-- **Padding mask** — `PAD` tokens are masked out of attention. Position 0 is
+- **Padding mask**: `PAD` tokens are masked out of attention. Position 0 is
   always unmasked so a fully padded row cannot produce a NaN row in the softmax.
-- **Pooling** — the `CLS` token at position 0 feeds the classification head.
-- **Token ids** — `0` is `PAD`, `1` is `CLS`, real vocabulary starts at `2`.
+- **Pooling**: the `CLS` token at position 0 feeds the classification head.
+- **Token ids**: `0` is `PAD`, `1` is `CLS`, real vocabulary starts at `2`.
   The `PAD` embedding is pinned to zero via `padding_idx`.
 
-Defaults: 4 layers, `d_model=128`, 4 heads, `d_ff=256`, `seq_len=64` —
+Defaults: 4 layers, `d_model=128`, 4 heads, `d_ff=256`, `seq_len=64`,
 about 0.9M parameters, trainable on a laptop CPU in a couple of minutes.
 
 ## Checkpoints
@@ -102,8 +102,8 @@ load weights into a mismatched model. Checkpoints load with
 `ToyDataset` generates variable-length token sequences labelled by whether the
 **first** real token exceeds the **last** real token.
 
-This is chosen so the multiset of tokens carries no signal — a bag-of-words
-model sits at chance — while attention can solve it by learning to look at two
+This is chosen so the multiset of tokens carries no signal (a bag-of-words
+model sits at chance) while attention can solve it by learning to look at two
 positions. Because "last" depends on where padding begins, the padding mask is
 exercised during training, not just in production.
 
