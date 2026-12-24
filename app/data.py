@@ -35,9 +35,7 @@ class ToyDataset(Dataset):
         g = torch.Generator().manual_seed(seed)
         min_len = min_len if min_len is not None else max(4, seq_len // 2)
 
-        body = torch.randint(
-            N_SPECIAL, vocab_size, (n, seq_len - 1), generator=g
-        )
+        body = torch.randint(N_SPECIAL, vocab_size, (n, seq_len - 1), generator=g)
         lengths = torch.randint(min_len, seq_len, (n,), generator=g)
 
         # Mask out everything past each row's sampled length.
@@ -45,9 +43,7 @@ class ToyDataset(Dataset):
         valid = positions < (lengths.unsqueeze(1) - 1)
         body = torch.where(valid, body, torch.full_like(body, PAD_ID))
 
-        self.x = torch.cat(
-            [torch.full((n, 1), CLS_ID, dtype=torch.long), body], dim=1
-        )
+        self.x = torch.cat([torch.full((n, 1), CLS_ID, dtype=torch.long), body], dim=1)
 
         # Label: is the first real token greater than the last real token?
         first = body[:, 0]

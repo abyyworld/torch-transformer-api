@@ -13,8 +13,14 @@ from app.model import TransformerEncoderClassifier
 @pytest.fixture(scope="session")
 def tiny_config() -> ModelConfig:
     return ModelConfig(
-        vocab_size=32, seq_len=16, d_model=32, n_heads=4, n_layers=2, d_ff=64,
-        n_classes=2, dropout=0.0,
+        vocab_size=32,
+        seq_len=16,
+        d_model=32,
+        n_heads=4,
+        n_layers=2,
+        d_ff=64,
+        n_classes=2,
+        dropout=0.0,
     )
 
 

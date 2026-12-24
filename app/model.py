@@ -109,7 +109,7 @@ class TransformerEncoderClassifier(nn.Module):
         if input_ids.dim() != 2:
             raise ValueError(f"expected [B, T] input, got shape {tuple(input_ids.shape)}")
 
-        b, t = input_ids.shape
+        _, t = input_ids.shape
         if t > self.cfg.seq_len:
             raise ValueError(f"sequence length {t} exceeds seq_len {self.cfg.seq_len}")
 

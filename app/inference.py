@@ -45,7 +45,7 @@ class InferenceEngine:
         # malicious checkpoint executes code at load time.
         try:
             ckpt = torch.load(path, map_location="cpu", weights_only=True)
-        except Exception as exc:  # noqa: BLE001 - surfaced as a clean error
+        except Exception as exc:  # surfaced as a clean error
             raise CheckpointError(f"could not read checkpoint {path}: {exc}") from exc
 
         fmt = ckpt.get("format_version")
@@ -102,15 +102,13 @@ class InferenceEngine:
         return torch.tensor(padded, dtype=torch.long, device=self.device)
 
     @torch.inference_mode()
-    def predict_batch(
-        self, sequences: list[list[int]]
-    ) -> list[tuple[int, list[float]]]:
+    def predict_batch(self, sequences: list[list[int]]) -> list[tuple[int, list[float]]]:
         x = self._encode(sequences)
         probs = torch.softmax(self.model(x), dim=-1)
         classes = probs.argmax(dim=-1)
         return [
             (int(c), [float(p) for p in row])
-            for c, row in zip(classes.tolist(), probs.cpu())
+            for c, row in zip(classes.tolist(), probs.cpu(), strict=True)
         ]
 
     def predict(self, input_ids: list[int]) -> tuple[int, list[float]]:

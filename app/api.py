@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import logging
 import os
+from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
-from typing import AsyncIterator
 
 from fastapi import FastAPI, HTTPException, Request, status
 from fastapi.responses import JSONResponse
@@ -111,16 +111,12 @@ def predict(req: PredictRequest, request: Request) -> PredictResponse:
     )
 
 
-@app.post(
-    "/predict/batch", response_model=BatchPredictResponse, tags=["inference"]
-)
+@app.post("/predict/batch", response_model=BatchPredictResponse, tags=["inference"])
 def predict_batch(req: BatchPredictRequest, request: Request) -> BatchPredictResponse:
     engine = _engine(request)
     results = engine.predict_batch(req.sequences)
     return BatchPredictResponse(
-        predictions=[
-            Prediction(predicted_class=c, probabilities=p) for c, p in results
-        ],
+        predictions=[Prediction(predicted_class=c, probabilities=p) for c, p in results],
         seq_len=engine.seq_len,
         vocab_size=engine.vocab_size,
     )

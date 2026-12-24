@@ -1,7 +1,6 @@
 import pytest
 import torch
 
-from app.config import ModelConfig
 from app.inference import CheckpointError, InferenceEngine, SequenceTooLongError
 
 
@@ -35,7 +34,7 @@ def test_predicted_class_matches_argmax(engine):
 def test_batch_matches_single(engine):
     seqs = [[1, 4, 9], [1, 7, 7, 7], [1, 2]]
     batched = engine.predict_batch(seqs)
-    for seq, (cls, probs) in zip(seqs, batched):
+    for seq, (cls, probs) in zip(seqs, batched, strict=True):
         single_cls, single_probs = engine.predict(seq)
         assert cls == single_cls
         assert probs == pytest.approx(single_probs, abs=1e-5)
