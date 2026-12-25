@@ -59,4 +59,4 @@ More detail, including Docker, Windows and training options: [docs/details.md](d
 
 ## Licence
 
-This page and `pyproject.toml` say MIT. There is no `LICENSE` file yet.
+MIT, see [LICENSE](LICENSE).
