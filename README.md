@@ -6,8 +6,6 @@ A small learning project: a transformer (the kind of network behind language mod
 
 It got 98.6% on the homework and 66% on the exam: it mostly memorised. ([video with sound](media/homework.mp4))
 
-[![CI](https://github.com/abyyworld/torch-transformer-api/actions/workflows/ci.yml/badge.svg)](https://github.com/abyyworld/torch-transformer-api/actions/workflows/ci.yml)
-
 ## The result
 
 "Homework" means the lists it trained on, "exam" means lists it never saw, where guessing gets 50%. This is one run with the default settings, stopped after 32 of 40 epochs ([log](docs/training-run.txt)). The best score on new lists was 71%, early on.
