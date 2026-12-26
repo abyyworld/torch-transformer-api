@@ -2,7 +2,15 @@
 
 A small learning project: a transformer (the kind of network behind language models) written by hand in PyTorch, trained on a made-up task and served as a web API.
 
+[![Animated line chart. Accuracy on the lists the model trained on climbs to 98.6%. Accuracy on lists it never saw stops near 66%, not far above the 50% you get by guessing.](media/homework.webp)](media/homework.mp4)
+
+It got 98.6% on the homework and 66% on the exam: it mostly memorised. ([video with sound](media/homework.mp4))
+
 [![CI](https://github.com/abyyworld/torch-transformer-api/actions/workflows/ci.yml/badge.svg)](https://github.com/abyyworld/torch-transformer-api/actions/workflows/ci.yml)
+
+## The result
+
+* Accuracy: about 66% on lists it has never seen, where guessing gets 50%. On the lists it trained on it reaches 98.6%, so it mostly memorises. That is one run with the default settings, stopped after 32 of 40 epochs ([log](docs/training-run.txt)). The best score on new lists was 71%, early on.
 
 ## What is in it
 
@@ -49,13 +57,14 @@ Interactive API pages are at `localhost:8000/docs`.
 
 For the full default training, run `python train.py` (40 epochs). It can take a while on a laptop.
 
+To rebuild the picture (macOS, needs ffmpeg): `pip install pillow numpy`, then `python scripts/make_homework.py render`.
+
+More detail, including Docker, Windows and training options: [docs/details.md](docs/details.md).
+
 ## What is real and what isn't
 
 * The data is made up by the code. This shows the model code works. It is not a benchmark and the model does nothing useful outside this task.
-* Accuracy: about 66% on lists it has never seen, where guessing gets 50%. On the lists it trained on it reaches 98.6%, so it mostly memorises. That is one run with the default settings, stopped after 32 of 40 epochs ([log](docs/training-run.txt)). The best score on new lists was 71%, early on.
 * Not tested: training to the end, the Docker image and the Windows steps.
-
-More detail, including Docker, Windows and training options: [docs/details.md](docs/details.md).
 
 ## Licence
 
