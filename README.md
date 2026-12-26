@@ -10,7 +10,7 @@ It got 98.6% on the homework and 66% on the exam: it mostly memorised. ([video w
 
 ## The result
 
-* Accuracy: about 66% on lists it has never seen, where guessing gets 50%. On the lists it trained on it reaches 98.6%, so it mostly memorises. That is one run with the default settings, stopped after 32 of 40 epochs ([log](docs/training-run.txt)). The best score on new lists was 71%, early on.
+"Homework" means the lists it trained on, "exam" means lists it never saw, where guessing gets 50%. This is one run with the default settings, stopped after 32 of 40 epochs ([log](docs/training-run.txt)). The best score on new lists was 71%, early on.
 
 ## What is in it
 

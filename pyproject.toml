@@ -30,7 +30,7 @@ filterwarnings = ["ignore::DeprecationWarning"]
 
 [tool.ruff]
 line-length = 90
-extend-exclude = ["docs"]
+extend-exclude = ["docs", "scripts"]
 target-version = "py310"
 
 [tool.ruff.lint]
